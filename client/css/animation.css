@@ -1,0 +1,26 @@
+.fade-in {
+    opacity: 0;
+    transform: translateY(6px);
+    animation: fadeInUp 0.5s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.pc-hero-media video {
+    animation: subtleFloat 6s ease-in-out infinite alternate;
+}
+
+@keyframes subtleFloat {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-6px);
+    }
+}

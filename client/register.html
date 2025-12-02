@@ -1,0 +1,133 @@
+﻿<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <title>Professional Cosmetic – הצטרפות קוסמטיקאית</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- משתמשים באותו סטייל כמו דף הנחיתה -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page">
+    <a class="skip-link" href="#content">דלג לתוכן</a>
+
+    <header class="section">
+        <div class="container">
+            <h1>הרשמה לקוסמטיקאיות</h1>
+            <p class="meta">
+                טופס הצטרפות ל-Professional Cosmetic. ממלאים פרטים, ואנחנו נדאג לחבר אותך למערכת.
+            </p>
+            <a href="index.html" class="btn btn-outline">← חזרה לדף הנחיתה</a>
+        </div>
+    </header>
+
+    <main id="content" class="section">
+        <div class="container">
+            <!-- ===================================== -->
+            <!-- [FORM] Cosmetician registration      -->
+            <!-- ===================================== -->
+            <section class="section card" aria-labelledby="regTitle">
+                <div class="container">
+                    <h2 id="regTitle">טופס הצטרפות</h2>
+                    <p class="meta">
+                        הטופס מיועד לקוסמטיקאיות בלבד. אחרי מילוי הטופס ניצור איתך קשר לאישור ופתיחת דף אישי.
+                    </p>
+
+                    <form id="cosRegisterForm" novalidate>
+                        <div class="grid two">
+                            <div class="field">
+                                <label for="full_name">שם מלא</label>
+                                <input id="full_name" name="full_name" required>
+                            </div>
+                            <div class="field">
+                                <label for="phone">טלפון נייד</label>
+                                <input id="phone" name="phone" inputmode="tel" required>
+                            </div>
+
+                            <div class="field">
+                                <label for="email">דוא״ל</label>
+                                <input id="email" name="email" type="email">
+                            </div>
+                            <div class="field">
+                                <label for="salon_name">שם המכון / המותג</label>
+                                <input id="salon_name" name="salon_name" required>
+                            </div>
+
+                            <div class="field">
+                                <label for="city">עיר</label>
+                                <input id="city" name="city" required>
+                            </div>
+                            <div class="field">
+                                <label for="address">כתובת מלאה</label>
+                                <input id="address" name="address">
+                            </div>
+
+                            <div class="field">
+                                <label for="whatsapp">מספר ווטסאפ (בפורמט בינלאומי – 9725…)</label>
+                                <input id="whatsapp" name="whatsapp">
+                            </div>
+                            <div class="field">
+                                <label for="website">אתר / אינסטגרם (לא חובה)</label>
+                                <input id="website" name="website">
+                            </div>
+
+                            <div class="field">
+                                <label for="specialties">תחומי התמחות</label>
+                                <textarea id="specialties" name="specialties" rows="2"
+                                          placeholder="לדוגמה: מניקור, פדיקור, טיפולי פנים, גבות וריסים..."></textarea>
+                            </div>
+                            <div class="field">
+                                <label for="pricing_tier">רמת תמחור משוערת</label>
+                                <select id="pricing_tier" name="pricing_tier">
+                                    <option value="">בחרי...</option>
+                                    <option value="basic">Basic – מחירים ידידותיים</option>
+                                    <option value="standard">Standard – מחירים ממוצעים</option>
+                                    <option value="premium">Premium – מחירים גבוהים / התמחות מיוחדת</option>
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label for="video_url">לינק לוידיאו תדמיתי (YouTube / Drive)</label>
+                                <input id="video_url" name="video_url">
+                            </div>
+                            <div class="field">
+                                <label for="logo_url">לינק לקובץ לוגו (לא חובה)</label>
+                                <input id="logo_url" name="logo_url">
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="notes">הערות נוספות</label>
+                            <textarea id="notes" name="notes" rows="3"
+                                      placeholder="שעות פעילות, העדפות, אילו טיפולים חשוב לך לקדם..."></textarea>
+                        </div>
+
+                        <div class="field check">
+                            <input id="consent" name="consent" type="checkbox" required>
+                            <label for="consent">
+                                אני מאשרת שמירה ועיבוד של הפרטים לצורך הצטרפות למערכת Professional Cosmetic.
+                            </label>
+                        </div>
+
+                        <div class="actions">
+                            <button class="btn btn-primary" type="submit">שליחת טופס</button>
+                            <p class="form-status" id="regStatus" aria-live="polite"></p>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="section">
+        <div class="container">
+            <p class="meta">© כל הזכויות שמורות. Professional Cosmetic v1</p>
+        </div>
+    </footer>
+
+    <!-- API config (Apps Script URLs) -->
+    <script src="exec-url.js"></script>
+    <!-- לוגיקת רישום -->
+    <script src="js/register.js" defer></script>
+</body>
+</html>

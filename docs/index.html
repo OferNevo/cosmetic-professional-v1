@@ -1,0 +1,538 @@
+﻿<!-- version of 18-11-25     -->
+
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>מכון יופי — הזמנת תור ומבצעים</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="page">
+<a class="skip-link" href="#content">דלג לתוכן</a>
+
+<header class="hero is-compact" role="banner" aria-label="וידאו תדמיתי">
+    <div class="hero-media">
+        <video id="heroVideo" class="hero-video" autoplay muted playsinline loop
+               poster="assets/images/manicure.jpg"
+               aria-label="סרטון תדמית מכון יופי">
+            <source src="assets/video/cosmetic-video-01.webm" type="video/webm" />
+            <source src="assets/video/cosmetic-video-01.mp4" type="video/mp4" />
+            הדפדפן שלך לא תומך בוידיאו.
+        </video>
+
+        <audio id="bgMusic" src="assets/audio/relax.mp3" loop></audio>
+
+        <div class="video-controls" role="group" aria-label="בקרת מדיה">
+            <button id="videoToggle" class="btn" aria-pressed="false">השהה</button>
+            <button id="musicToggle" class="btn" aria-pressed="false">מוזיקה</button>
+        </div>
+    </div>
+
+    
+    <div class="hero-copy container">
+    <h1>יופי שמתחיל כאן</h1>
+    <p>מניקור · פדיקור · בניית ציפורניים · טיפולי פנים ועוד</p>
+
+    <a class="btn btn-primary" href="#booking">הזמנת תור</a>
+    <a class="btn btn-secondary" href="#deals">מבצעים</a>
+    <a class="btn btn-whatsapp" id="waCTA" href="#">ווטסאפ</a>
+    <!--<a class="btn btn-techelet" href="dashboard.html">דשבורד</a>-->
+    <a class="btn btn-techelet" href="dashboard-admin.html">דשבורד</a>
+
+
+    <!-- כפתור להצטרפות קוסמטיקאית -->
+    <a href="register.html" class="btn btn-outline cos-join">
+        קוסמטיקאית? להצטרפות למערכת לחצי כאן
+    </a>
+</div>
+
+</header>
+
+
+<main id="content">
+    <!-- שירותים -->
+    <section class="section container" id="services">
+        <h2>השירותים שלנו</h2>
+        <div class="grid services">
+            <article class="card">
+                <img loading="lazy" src="assets/images/manicure.jpg" alt="מניקור">
+                <h3>מניקור</h3>
+                <p>טיפוח קצות האצבעות, מניקור קלאסי וג׳ל.</p>
+            </article>
+            <article class="card">
+                <img loading="lazy" src="assets/images/pedicure.jpg" alt="פדיקור">
+                <h3>פדיקור</h3>
+                <p>טיפול בכפות הרגליים וציפורני הרגליים.</p>
+            </article>
+            <article class="card">
+                <img loading="lazy" src="assets/images/nails-recover.jpg" alt="בניית ציפורניים">
+                <h3>בניית ציפורניים</h3>
+                <p>ג׳ל, אקריל, חיזוקים ועיצובים מיוחדים.</p>
+            </article>
+            <article class="card">
+                <img loading="lazy" src="assets/images/face.jpg" alt="טיפולי פנים">
+                <h3>טיפולי פנים</h3>
+                <p>ניקוי, לחות, אנטי-אייג׳ינג והתאמה אישית.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- הזמנה אונליין (אפשרות להפוך למכרז כללי בהמשך) -->
+    <section class="section container" id="booking" aria-labelledby="bookingTitle">
+        <h2 id="bookingTitle">הזמנה אונליין</h2>
+        <p class="meta">
+            הזמנה כללית שתנותב לקוסמטיקאית מתאימה או למרכז. בהמשך תוכל לשמש גם כמכרז חכם.
+        </p>
+        <form id="bookingForm" novalidate>
+            <div class="grid two">
+                <div class="field">
+                    <label for="full_name">שם מלא</label>
+                    <input id="full_name" name="full_name" autocomplete="name" required />
+                    <p class="error" id="err_full_name" role="alert"></p>
+                </div>
+                <div class="field">
+                    <label for="phone">טלפון</label>
+                    <input id="phone" name="phone" inputmode="tel" autocomplete="tel" required />
+                    <p class="error" id="err_phone" role="alert"></p>
+                </div>
+                <div class="field">
+                    <label for="email">דוא״ל</label>
+                    <input id="email" name="email" type="email" autocomplete="email" />
+                    <p class="error" id="err_email" role="alert"></p>
+                </div>
+                <div class="field">
+                    <label for="category">קטגוריה</label>
+                    <select id="category" name="category" required>
+                        <option value="">בחרו...</option>
+                        <option value="manicure">מניקור</option>
+                        <option value="pedicure">פדיקור</option>
+                        <option value="nails">בניית ציפורניים</option>
+                        <option value="facial">טיפולי פנים</option>
+                        <option value="wax">שעווה</option>
+                        <option value="brows">גבות/ריסים</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="service">סוג טיפול</label>
+                    <select id="service" name="service" required>
+                        <option value="">בחרו קטגוריה תחילה</option>
+                    </select>
+                    <p class="meta" id="svcMeta"></p>
+                </div>
+                <div class="field">
+                    <label for="date">תאריך מועדף</label>
+                    <input id="date" name="preferred_date" type="date" required />
+                </div>
+                <div class="field">
+                    <label for="time">שעה מועדפת</label>
+                    <input id="time" name="preferred_time" type="time" />
+                </div>
+                <div class="field">
+                    <label for="notes">הערות</label>
+                    <textarea id="notes" name="notes" rows="2"
+                              placeholder="רגישויות, העדפות וכו׳"></textarea>
+                </div>
+                <div class="field check">
+                    <input id="consent" name="consent" type="checkbox" required />
+                    <label for="consent">אני מאשר/ת יצירת קשר לצורך התיאום</label>
+                </div>
+            </div>
+            <div class="actions">
+                <button class="btn btn-primary" type="submit">שליחת בקשה</button>
+                <button class="btn btn-outline" type="button" id="waFromForm">שלח בוואטסאפ</button>
+                <p class="form-status" id="bookStatus" aria-live="polite"></p>
+            </div>
+        </form>
+    </section>
+
+    <!-- מבצעים ועדכונים -->
+    <section class="section container" id="deals" aria-labelledby="dealsTitle">
+        <h2 id="dealsTitle">מבצעים ועדכונים</h2>
+        <form id="leadForm" novalidate>
+            <div class="grid two">
+                <div class="field">
+                    <label for="lead_name">שם</label>
+                    <input id="lead_name" name="full_name" required />
+                </div>
+                <div class="field">
+                    <label for="lead_phone">טלפון</label>
+                    <input id="lead_phone" name="phone" inputmode="tel" required />
+                </div>
+                <div class="field">
+                    <label for="lead_email">דוא״ל</label>
+                    <input id="lead_email" name="email" type="email" />
+                </div>
+                <div class="field check">
+                    <input id="lead_ok" name="consent" type="checkbox" required />
+                    <label for="lead_ok">מאשר/ת קבלת מבצעים ועדכונים</label>
+                </div>
+            </div>
+            <div class="actions">
+                <button class="btn btn-primary" type="submit">שליחה</button>
+                <p class="form-status" id="leadStatus" aria-live="polite"></p>
+            </div>
+        </form>
+    </section>
+
+    <!-- בחירת קוסמטיקאית (ערוץ ישיר) -->
+    <section class="section container" id="choose-cos">
+        <h2>בחירת קוסמטיקאית</h2>
+        <p class="meta">אם יש לך קוסמטיקאית מועדפת, אפשר לעבור לדף האישי שלה.</p>
+        <div class="grid two">
+            <div class="field">
+                <label for="cosSelect">בחרי קוסמטיקאית</label>
+                <select id="cosSelect">
+                    <option value="">בחרי...</option>
+                </select>
+            </div>
+            <div class="field">
+                <button class="btn btn-secondary" id="goToCos">מעבר לדף הקוסמטיקאית</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="section">
+    <div class="container">
+        <p class="meta">© כל הזכויות שמורות. Professional Cosmetic v1</p>
+        <a href="index.html" class="btn btn-outline">חזרה לדף הבית</a>
+    </div>
+</footer>
+
+<!-- קודם ההגדרות הגלובליות (APP_API, apiGet, apiPost) -->
+<script src="exec-url.js"></script>
+
+<!-- אחר כך הקבצים שמשתמשים בהן (landing.js וכו') -->
+<script src="./js/landing.js"></script>
+
+</body>
+</html>
+
+
+<!-- End of version 18-11-25   -->
+
+
+
+
+<!-- origin of cosmetic professional v1-->
+<!--
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>מכון יופי — הזמנת תור ומבצעים | Professional Cosmetic</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- בסיס העיצוב החדש (רך, פסטלי, נגישות AA) -->
+
+<!--
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/calendar.css">
+  <link rel="stylesheet" href="./css/animation.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+</head>
+<body class="pc-body">
+  <a class="skip-link" href="#main-content">דלג לתוכן</a>
+
+  <!-- HEADER -->
+
+<!--
+  <header class="pc-header" role="banner">
+    <div class="pc-header-inner">
+      <div class="pc-logo-area">
+        <!-- אם יש לוגו – אפשר להחליף בתמונה -->
+
+<!--
+        <div class="pc-logo-circle">PC</div>
+        <div>
+          <p class="pc-site-title">מכון יופי — הזמנת תור ומבצעים</p>
+          <p class="pc-site-subtitle">Professional Cosmetic v1</p>
+        </div>
+      </div>
+      <nav class="pc-nav" aria-label="ניווט ראשי">
+        <a href="#booking">הזמנת תור</a>
+        <a href="#promos">מבצעים</a>
+        <a id="nav-whatsapp" href="#contact">ווטסאפ</a>
+        <a id="nav-dashboard" href="./dashboard.html">דשבורד</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+
+<!--
+  <main id="main-content" class="pc-main" role="main">
+    <!-- HERO עם וידאו כמו בגרסאות הקודמות -->
+
+<!--
+    <section class="pc-hero pastel-bg" aria-label="סרטון אווירה וטקסט פתיחה">
+      <div class="pc-hero-text">
+        <h1>יופי שמתחיל כאן</h1>
+        <p>מניקור · פדיקור · בניית ציפורניים · טיפולי פנים ועוד — הזמנת תור אונליין במהירות ובנוחות.</p>
+        <div class="pc-form-inline" style="margin-top:12px;">
+          <label>
+            מזהה קוסמטיקאית (cos)
+            <input type="text" id="cos-id-input" placeholder="למשל: 1749">
+          </label>
+          <button type="button" class="pc-btn pc-btn-secondary" id="btn-go-cos">
+            מעבר לדף אישי
+          </button>
+        </div>
+      </div>
+      <div class="pc-hero-media">
+        <video autoplay muted loop playsinline aria-label="סרטון אווירה טבעי רגוע של מכון יופי">
+          <!-- עדכן כאן את הנתיב לווידאו שלך -->
+
+<!--
+          <source src="./media/hero.mp4" type="video/mp4">
+          הדפדפן שלך לא תומך בוידיאו. ניתן לצפות בתמונה הסטטית.
+        </video>
+      </div>
+    </section>
+
+    <!-- כרטיסי טיפולים (כמו ב-v4) -->
+
+<!--
+    <section class="pc-section" aria-labelledby="services-title">
+      <h2 id="services-title">בחרו טיפול</h2>
+      <div class="pc-services-grid">
+        <article class="pc-service-card fade-in" aria-label="מניקור">
+          <h3>מניקור</h3>
+          <p class="pc-service-desc">עיצוב וטיפול בציפורניים לידיים, כולל שיוף, הזנה וצבע.</p>
+        </article>
+        <article class="pc-service-card fade-in" aria-label="פדיקור">
+          <h3>פדיקור</h3>
+          <p class="pc-service-desc">טיפול בכפות הרגליים וציפורני הרגליים, לנוחות ומראה נקי.</p>
+        </article>
+        <article class="pc-service-card fade-in" aria-label="בניית ציפורניים">
+          <h3>בניית ציפורניים</h3>
+          <p class="pc-service-desc">בניית ציפורניים בג׳ל / אקריל, עם חיזוק ועיצוב מותאם אישית.</p>
+        </article>
+        <article class="pc-service-card fade-in" aria-label="טיפולי פנים">
+          <h3>טיפולי פנים</h3>
+          <p class="pc-service-desc">טיפולי פנים מותאמים לסוג העור, ניקוי, לחות ופינוק.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- טופס הזמנת תור (החלק החשוב) -->
+
+<!--
+    <section id="booking" class="pc-section" aria-labelledby="booking-title">
+      <h2 id="booking-title">הזמנה אונליין</h2>
+      <form id="landing-booking-form" class="pc-form" aria-describedby="booking-help">
+        <p id="booking-help" class="pc-muted">
+          מלאו את הפרטים ונחזור אליכם לאישור תור.  
+          ניתן גם לעבור לדף האישי של קוסמטיקאית ספציפית באמצעות השדה בחלק העליון.
+        </p>
+
+        <label>
+          שם מלא
+          <input type="text" id="lb-name" required>
+        </label>
+
+        <label>
+          טלפון
+          <input type="tel" id="lb-phone" required>
+        </label>
+
+        <label>
+          דוא״ל
+          <input type="email" id="lb-email">
+        </label>
+
+        <label>
+          קטגוריה
+          <select id="lb-category" required>
+            <option value="">בחרו...</option>
+            <option value="manicure">מניקור</option>
+            <option value="pedicure">פדיקור</option>
+            <option value="nails">בניית ציפורניים</option>
+            <option value="face">טיפולי פנים</option>
+            <option value="wax">שעווה</option>
+            <option value="brows">גבות / ריסים</option>
+          </select>
+        </label>
+
+        <label>
+          סוג טיפול
+          <select id="lb-service" required>
+            <option value="">בחרו קטגוריה תחילה</option>
+          </select>
+        </label>
+
+        <label>
+          תאריך מועדף
+          <input type="date" id="lb-date" required>
+        </label>
+
+        <label>
+          שעה מועדפת
+          <input type="time" id="lb-time" required>
+        </label>
+
+        <label>
+          הערות
+          <textarea id="lb-notes" rows="3"></textarea>
+        </label>
+
+        <label style="display:flex;align-items:center;gap:6px;">
+          <input type="checkbox" id="lb-consent" required>
+          אני מאשר/ת יצירת קשר לצורך התיאום
+        </label>
+
+        <div class="pc-form-actions">
+          <button type="submit" class="pc-btn pc-btn-primary">שליחת בקשה</button>
+          <button type="button" id="lb-whatsapp" class="pc-btn pc-btn-secondary">
+            שלח בוואטסאפ
+          </button>
+        </div>
+
+        <p id="lb-status" class="pc-status-message" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- מבצעים ועדכונים -->
+
+<!--
+    <section id="promos" class="pc-section" aria-labelledby="promos-title">
+      <h2 id="promos-title">מבצעים ועדכונים</h2>
+      <form id="promos-form" class="pc-form">
+        <label>
+          שם
+          <input type="text" id="pf-name" required>
+        </label>
+        <label>
+          טלפון
+          <input type="tel" id="pf-phone" required>
+        </label>
+        <label>
+          דוא״ל
+          <input type="email" id="pf-email">
+        </label>
+        <label style="display:flex;align-items:center;gap:6px;">
+          <input type="checkbox" id="pf-consent" required>
+          מאשר/ת קבלת מבצעים ועדכונים
+        </label>
+        <div class="pc-form-actions">
+          <button type="submit" class="pc-btn pc-btn-primary">שליחה</button>
+        </div>
+        <p id="pf-status" class="pc-status-message" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- יצירת קשר / ווטסאפ -->
+
+<!--
+    <section id="contact" class="pc-section" aria-labelledby="contact-title">
+      <h2 id="contact-title">יצירת קשר</h2>
+      <p>לשאלות, תיאומים ומידע נוסף:</p>
+      <div class="pc-contact-buttons">
+        <!-- אפשר לעדכן מספר וואטסאפ קבוע למכון / אליך -->
+
+<!--
+        <a id="contact-whatsapp" class="pc-btn pc-btn-primary"
+           href="https://wa.me/972000000000?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%A0%D7%AA%20%D7%91%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%98%D7%99%D7%A4%D7%95%D7%9C%D7%99%D7%9D."
+           target="_blank" rel="noopener">
+          ווטסאפ
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+
+<!--
+  <footer class="pc-footer" role="contentinfo">
+    <p>© כל הזכויות שמורות. Professional Cosmetic v1</p>
+  </footer>
+
+  <!-- JS בסיסי לדף הנחיתה (ללא API עדיין) -->
+
+<!--
+  <script>
+    // מעבר לדף קוסמטיקאית לפי cos
+    document.getElementById('btn-go-cos')?.addEventListener('click', function () {
+      const cos = document.getElementById('cos-id-input').value.trim();
+      if (!cos) return;
+      window.location.href = './cosmetician.html?cos=' + encodeURIComponent(cos);
+    });
+
+    // לוגיקה בסיסית להחלפת סוגי טיפול לפי קטגוריה (סטטי ל-v1)
+    const catSelect = document.getElementById('lb-category');
+    const serviceSelect = document.getElementById('lb-service');
+    const serviceOptions = {
+      manicure: ['מניקור קלאסי', 'מניקור ג׳ל', 'חיזוק ציפורניים'],
+      pedicure: ['פדיקור קוסמטי', 'פדיקור רפואי'],
+      nails: ['בניית ג׳ל', 'מילוי ג׳ל', 'French'],
+      face: ['ניקוי עמוק', 'הזנת לחות', 'טיפול אנטי-אייג׳ינג'],
+      wax: ['שעווה ידיים', 'שעווה רגליים', 'שעווה בית שחי'],
+      brows: ['עיצוב גבות', 'איפור קבוע', 'הרמת ריסים']
+    };
+
+    catSelect.addEventListener('change', () => {
+      const val = catSelect.value;
+      serviceSelect.innerHTML = '';
+      const opts = serviceOptions[val] || [];
+      if (!opts.length) {
+        serviceSelect.innerHTML = '<option value=\"\">בחרו קטגוריה תחילה</option>';
+        return;
+      }
+      serviceSelect.innerHTML = '<option value=\"\">בחרו...</option>';
+      opts.forEach(label => {
+        const opt = document.createElement('option');
+        opt.value = label;
+        opt.textContent = label;
+        serviceSelect.appendChild(opt);
+      });
+    });
+
+    // שליחת טופס (בשלב ראשון רק הודעה, אחר כך נחבר ל-Apps Script או וואטסאפ)
+    document.getElementById('landing-booking-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const status = document.getElementById('lb-status');
+      status.classList.remove('error','success');
+      status.classList.add('success');
+      status.textContent = 'הבקשה נקלטה (גרסת דמו). בהמשך נחבר אותה למערכת התורים.';
+      e.target.reset();
+    });
+
+    document.getElementById('lb-whatsapp').addEventListener('click', () => {
+      const name = document.getElementById('lb-name').value.trim();
+      const phone = document.getElementById('lb-phone').value.trim();
+      const cat = document.getElementById('lb-category').selectedOptions[0]?.text || '';
+      const service = document.getElementById('lb-service').selectedOptions[0]?.text || '';
+      const date = document.getElementById('lb-date').value;
+      const time = document.getElementById('lb-time').value;
+      const notes = document.getElementById('lb-notes').value.trim();
+
+      let msg = 'שלום, אני רוצה לקבוע תור ממערכת הנחיתה:\\n';
+      if (name) msg += 'שם: ' + name + '\\n';
+      if (phone) msg += 'טלפון: ' + phone + '\\n';
+      if (cat) msg += 'קטגוריה: ' + cat + '\\n';
+      if (service) msg += 'טיפול: ' + service + '\\n';
+      if (date) msg += 'תאריך מבוקש: ' + date + '\\n';
+      if (time) msg += 'שעה מועדפת: ' + time + '\\n';
+      if (notes) msg += 'הערות: ' + notes + '\\n';
+      msg += '\\nתודה 🌸';
+
+      const encoded = encodeURIComponent(msg);
+      const url = 'https://wa.me/972000000000?text=' + encoded;
+      window.open(url, '_blank');
+    });
+
+    document.getElementById('promos-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const status = document.getElementById('pf-status');
+      status.classList.remove('error','success');
+      status.classList.add('success');
+      status.textContent = 'נרשמת בהצלחה לרשימת המבצעים (גרסת דמו).';
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

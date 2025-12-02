@@ -1,0 +1,101 @@
+﻿.pc-calendar-toggle {
+    display: inline-flex;
+    border-radius: 999px;
+    background: #fff;
+    padding: 4px;
+    border: 1px solid var(--pc-border);
+    margin-bottom: 12px;
+}
+
+    .pc-calendar-toggle button {
+        border: none;
+        background: transparent;
+        padding: 6px 14px;
+        border-radius: 999px;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 0.9rem;
+        color: var(--pc-muted);
+    }
+
+        .pc-calendar-toggle button[aria-selected="true"] {
+            background: var(--pc-accent);
+            color: #fff;
+        }
+
+.pc-calendar-view {
+    background: #fff;
+    border-radius: var(--pc-radius-md);
+    padding: 10px;
+    box-shadow: var(--pc-shadow-soft);
+    margin-bottom: 16px;
+}
+
+    .pc-calendar-view.hidden {
+        display: none;
+    }
+
+/* יום – רשימת סלוטים */
+.pc-day-slots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 6px;
+}
+
+.pc-slot {
+    border-radius: var(--pc-radius-sm);
+    padding: 6px 8px;
+    font-size: 0.82rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.pc-slot-free {
+    background: #e6f7ec;
+    color: #186a3b;
+}
+
+.pc-slot-busy {
+    background: #ffe4ec;
+    color: #8e1b3b;
+}
+
+.pc-slot-past {
+    opacity: 0.4;
+}
+
+/* שבוע – טבלת שעות */
+.pc-week-grid {
+    display: grid;
+    grid-template-columns: 60px repeat(7, 1fr);
+    border-radius: var(--pc-radius-md);
+    overflow: hidden;
+    font-size: 0.78rem;
+}
+
+.pc-week-header {
+    background: var(--pc-bg-strong);
+    padding: 4px;
+    text-align: center;
+}
+
+.pc-week-time-cell {
+    background: #fff;
+    border-bottom: 1px solid #f0e1e8;
+    padding: 4px;
+}
+
+.pc-week-slot {
+    border-left: 1px solid #f0e1e8;
+    border-bottom: 1px solid #f0e1e8;
+    padding: 4px;
+}
+
+.pc-week-slot-free {
+    background: #f7fbf8;
+}
+
+.pc-week-slot-busy {
+    background: #ffe4ec;
+}

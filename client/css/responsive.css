@@ -1,0 +1,25 @@
+﻿@media (max-width: 768px) {
+    .pc-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .pc-nav {
+        display: none; /* לגרסה ראשונה – בלי תפריט מורכב במובייל */
+    }
+}
+
+@media (max-width: 480px) {
+    .pc-section {
+        padding: 24px 12px;
+    }
+
+    .pc-hero-text h1 {
+        font-size: 1.4rem;
+    }
+
+    .pc-logo-circle,
+    .pc-logo {
+        width: 36px;
+        height: 36px;
+    }
+}

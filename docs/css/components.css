@@ -1,0 +1,109 @@
+.pc-btn {
+    border: none;
+    border-radius: 999px;
+    padding: 9px 18px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s;
+}
+
+.pc-btn-primary {
+    background: var(--pc-accent);
+    color: #fff;
+    box-shadow: var(--pc-shadow-soft);
+}
+
+    .pc-btn-primary:hover,
+    .pc-btn-primary:focus {
+        background: var(--pc-accent-dark);
+        transform: translateY(-1px);
+    }
+
+.pc-btn-secondary {
+    background: #fff;
+    color: var(--pc-accent-dark);
+    border: 1px solid var(--pc-border);
+}
+
+    .pc-btn-secondary:hover,
+    .pc-btn-secondary:focus {
+        background: var(--pc-bg-strong);
+    }
+
+.pc-form {
+    background: #fff;
+    border-radius: var(--pc-radius-md);
+    padding: 16px;
+    box-shadow: var(--pc-shadow-soft);
+}
+
+    .pc-form label {
+        display: block;
+        font-size: 0.9rem;
+        margin-bottom: 10px;
+    }
+
+    .pc-form input,
+    .pc-form select,
+    .pc-form textarea {
+        width: 100%;
+        padding: 8px 10px;
+        margin-top: 4px;
+        border-radius: var(--pc-radius-sm);
+        border: 1px solid var(--pc-border);
+        font-family: inherit;
+        font-size: 0.9rem;
+    }
+
+        .pc-form input:focus,
+        .pc-form select:focus,
+        .pc-form textarea:focus {
+            outline: 2px solid var(--pc-accent);
+            outline-offset: 1px;
+        }
+
+.pc-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.pc-form-inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: flex-end;
+}
+
+    .pc-form-inline label {
+        margin-bottom: 0;
+    }
+
+/* Calendar controls are in calendar.css */
+
+/* ===================================== */
+/* [ADD] Back-to-landing button – START */
+/* ===================================== */
+
+.pc-back-container {
+    margin-bottom: 12px;
+}
+
+.pc-back-link {
+    font-size: 0.9rem;
+    padding: 6px 12px;
+}
+
+    .pc-back-link:hover {
+        opacity: .85;
+    }
+
+/* ===================================== */
+/* [ADD] Back-to-landing button – END   */
+/* ===================================== */

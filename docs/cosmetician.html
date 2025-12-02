@@ -1,0 +1,164 @@
+﻿<!-- version 20-11-25-->
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <title>Professional Cosmetic – דף אישי</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="./css/base.css">
+    <link rel="stylesheet" href="./css/layout.css">
+    <link rel="stylesheet" href="./css/components.css">
+    <link rel="stylesheet" href="./css/calendar.css">
+    <link rel="stylesheet" href="./css/animations.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+</head>
+<body class="pc-body">
+    <a class="skip-link" href="#main-content">דלג לתוכן הראשי</a>
+
+    <header class="pc-header" role="banner">
+        <div class="pc-header-inner">
+
+            <!-- ===================================== -->
+            <!-- [ADD] Back to landing button – START -->
+            <!-- ===================================== -->
+            <div class="pc-back-container">
+                <a href="index.html" class="pc-btn pc-btn-secondary pc-back-link">
+                    ← חזרה לדף הנחיתה
+                </a>
+            </div>
+            <!-- ===================================== -->
+            <!-- [ADD] Back to landing button – END   -->
+            <!-- ===================================== -->
+
+            <div class="pc-logo-area">
+                <img id="cos-logo" src="" alt="לוגו הקוסמטיקאית" class="pc-logo">
+                <div>
+                    <p class="pc-site-title">Professional Cosmetic</p>
+                    <p id="cos-name" class="pc-cos-name">שם הקוסמטיקאית</p>
+                </div>
+            </div>
+            <nav class="pc-nav" aria-label="ניווט ראשי">
+                <a href="#services">שירותים</a>
+                <a href="#calendar">תורים</a>
+                <a href="#reviews">המלצות</a>
+                <a href="#contact">יצירת קשר</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" class="pc-main" role="main">
+        <section class="pc-hero pastel-bg">
+            <div class="pc-hero-text">
+                <h1 id="hero-title">יופי שמתחיל כאן</h1>
+                <p id="hero-subtitle">טיפולי מניקור, פדיקור, טיפולי פנים ועוד – לפי הקוסמטיקאית שלך</p>
+                <button class="pc-btn pc-btn-primary" id="scroll-to-calendar">
+                    קביעת תור עכשיו
+                </button>
+            </div>
+            <div class="pc-hero-media">
+                <video id="hero-video" autoplay muted loop playsinline aria-label="סרטון אווירה טבעי רגוע">
+                    <source src="./media/hero.mp4" type="video/mp4">
+                    הדפדפן שלך לא תומך בוידיאו. ניתן לצפות בתמונה הסטטית.
+                </video>
+            </div>
+        </section>
+
+        <section id="services" class="pc-section">
+            <h2>שירותים ומחירון</h2>
+            <div id="services-list" class="pc-services-grid" aria-live="polite">
+                <!-- JS יכניס כרטיסי שירות -->
+            </div>
+        </section>
+
+        <section id="calendar" class="pc-section">
+            <h2>לוח זמנים – שעות פנויות ותפוסות</h2>
+            <div class="pc-calendar-toggle" role="tablist" aria-label="תצוגת לוח זמנים">
+                <button id="btn-day-view" role="tab" aria-selected="true">יום</button>
+                <button id="btn-week-view" role="tab" aria-selected="false">שבוע</button>
+            </div>
+
+            <div id="calendar-day" class="pc-calendar-view" aria-label="לוח זמנים יומי">
+                <!-- calendar-day.js -->
+            </div>
+
+            <div id="calendar-week" class="pc-calendar-view hidden" aria-label="לוח זמנים שבועי">
+                <!-- calendar-week.js -->
+            </div>
+
+            <form id="booking-form" class="pc-form" aria-label="טופס בקשת תור">
+                <h3>הזמנת תור</h3>
+                <label>
+                    שם מלא
+                    <input type="text" id="bf-name" required>
+                </label>
+                <label>
+                    טלפון
+                    <input type="tel" id="bf-phone" required>
+                </label>
+                <label>
+                    דוא״ל (לא חובה)
+                    <input type="email" id="bf-email">
+                </label>
+                <label>
+                    טיפול
+                    <select id="bf-service" required></select>
+                </label>
+                <label>
+                    תאריך מועדף
+                    <input type="date" id="bf-date" required>
+                </label>
+                <label>
+                    שעה מועדפת
+                    <input type="time" id="bf-time" required>
+                </label>
+                <label>
+                    הערות
+                    <textarea id="bf-notes" rows="3"></textarea>
+                </label>
+                <div class="pc-form-actions">
+                    <button type="submit" class="pc-btn pc-btn-primary">שליחת בקשה</button>
+                    <button type="button" id="bf-whatsapp" class="pc-btn pc-btn-secondary">
+                        שלח בוואטסאפ
+                    </button>
+                </div>
+                <p id="bf-status" class="pc-status-message" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <section id="reviews" class="pc-section">
+            <h2>המלצות לקוחות</h2>
+            <div id="reviews-list" class="pc-reviews-grid">
+                <!-- בהמשך אפשר להכניס דינאמי -->
+            </div>
+        </section>
+
+        <section id="contact" class="pc-section">
+            <h2>יצירת קשר</h2>
+            <p id="cos-address"></p>
+            <p id="cos-phone"></p>
+            <div class="pc-contact-buttons">
+                <a id="btn-whatsapp-link" class="pc-btn pc-btn-primary" href="#" target="_blank" rel="noopener">
+                    ווטסאפ
+                </a>
+                <a id="btn-map-link" class="pc-btn pc-btn-secondary" href="#" target="_blank" rel="noopener">
+                    ניווט
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pc-footer" role="contentinfo">
+        <p>© כל הזכויות שמורות – Professional Cosmetic v1</p>
+    </footer>
+
+    <script src="./js/api.js"></script>
+    <script src="./js/calendar-day.js"></script>
+    <script src="./js/calendar-week.js"></script>
+    <script src="./js/whatsapp.js"></script>
+    <script src="./js/accessibility.js"></script>
+    <script src="./js/cosmetician-page.js"></script>
+</body>
+</html>
+
+<!-- end of version 20-11-25-->
+
